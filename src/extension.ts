@@ -58,6 +58,8 @@ function initMarkMode(context: vscode.ExtensionContext): void {
                 inMarkMode = true;
                 markHasMoved = false;
             }
+
+            vscode.commands.executeCommand('setContext', 'emacs.inMarkMode', inMarkMode);
         })
     );
 
@@ -84,6 +86,8 @@ function initMarkMode(context: vscode.ExtensionContext): void {
             if (inMarkMode) {
                 inMarkMode = false;
             }
+
+            vscode.commands.executeCommand('setContext', 'emacs.inMarkMode', inMarkMode);
         })
     );
 }
